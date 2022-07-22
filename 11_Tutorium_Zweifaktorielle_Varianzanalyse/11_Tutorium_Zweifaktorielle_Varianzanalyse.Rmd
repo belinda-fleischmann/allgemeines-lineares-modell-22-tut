@@ -90,7 +90,7 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 
 
 
-# Anwendungsszenario - \textcolor{red}{???} - \textcolor{darkblue}{SKF 1}
+# Anwendungsszenario - \textcolor{darkblue}{SKF 1}
 \vspace{3mm}
 \large
 \color{darkblue} 1. Erläutern Sie das Anwendungsszenario der zweifaktoriellen Varianzanalyse (ZVA).
@@ -100,7 +100,34 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \footnotesize
 
 
-# Anwendungsszenario - \textcolor{red}{???} - \textcolor{darkblue}{SKF 2}
+
+\flushleft
+\small
+* Eine univariate abhängige Variable bestimmt an randomisierten experimentellen Einheiten.
+* Zwei diskrete unabhängige Variablen, die mindestens zweistufig sind.
+* Die unabhängigen Variablen werden **Faktoren** genannt.
+* Die Stufen der Faktoren werden auch **Faktorlevel** genannt.
+* Jedes Level eines Faktors wird mit allen Level des anderen Faktors kombiniert.
+* Die Kombination zweier spezifischer Faktorlevel wird **Zelle** des Designs genannt.
+
+Zweifaktorielle Studiendesigns werden üblicherweise anhand ihrer Faktorlevel bezeichnet
+
+\small
+\color{darkcyan}
+\center
+\begin{tabular}{lll}
+2 x 2 ANOVA : Faktor A mit Level 1,2     & Faktor B mit Level 1,2       \\
+2 x 3 ANOVA : Faktor A mit Level 1,2     & Faktor B mit Level 1,2,3     \\
+4 x 2 ANOVA : Faktor A mit Level 1,2,3,4 & Faktor B mit Level 1,2       \\
+3 x 1 ANOVA : Faktor A mit Level 1,2,3   & Faktor B mit Level 1
+\end{tabular}
+
+\flushleft
+Die Zellen eines 2 x 2 Designs werden auch als Gruppen bezeichnet.
+
+
+
+# Anwendungsszenario - Datenstruktur - \textcolor{darkblue}{SKF 2}
 \vspace{3mm}
 \large
 \color{darkblue} 2. Aus wie vielen Datenpunkten besteht ein Datensatz eines 3 x 4 ZVA Designs mit 10 Datenpunkten pro Zelle? 
@@ -109,17 +136,8 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \color{black}
 \footnotesize
 
-
-
-# Anwendungsszenario - \textcolor{red}{???} - \textcolor{darkblue}{SKF 2}
-\vspace{3mm}
-\large
-\color{darkblue} 2. Aus wie vielen Datenpunkten besteht ein Datensatz eines 3 x 4 ZVA Designs mit 10 Datenpunkten pro Zelle? 
-
-\vspace{3mm}
-\color{black}
-\footnotesize
-
+3 x 4 = 12 Gruppen
+10 Datenpunkte pro Zelle x 12 Gruppen = 120 Datenpunkte
 
 
 # Anwendungsszenario - Haupteffekt - \textcolor{darkblue}{SKF 3}
@@ -131,6 +149,18 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \color{black}
 \footnotesize
 
+\footnotesize
+
+* \justifying Intuitiv spricht man vom Vorliegen eines *Haupteffekts von Faktor A*,
+wenn sich die Gruppenmittelwerte zwischen Level 1 und Level 2 von Faktor A,
+jeweils gemittelt über die zwei Level von Faktor B, unterscheiden.
+* Intuitiv spricht man vom Vorliegen eines *Haupteffekts von Faktor B*,
+wenn sich die Gruppenmittelwerte zwischen Level 1 und Level 2 von Faktor B,
+jeweils gemittelt über die zwei Level von Faktor A, unterscheiden.
+* Intuitiv beziehen sich Haupteffekte also auf (marginale) Unterschiede (Differenzen),
+während sich Interaktionen auf Unterschiede von Unterschieden (Differenzen von
+Differenzen) beziehen.
+
 
 
 
@@ -141,11 +171,17 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 
 \vspace{3mm}
 \color{black}
+
 \footnotesize
 
+* Intuitiv spricht man vom Vorliegen einer *Interaktion der Faktoren A und B*, wenn der Unterschied der Gruppenmittelwerte von Faktor A zwischen Level 1 und 2 unterschiedlich für Level 1 und Level 2 von Faktor B ausgeprägt ist bzw. wenn der Unterschied der Gruppenmittelwerte von Faktor B zwischen Level 1 und 2 unterschiedlich für Level 1 und Level 2 von Faktor A ausgeprägt ist.
+* Das Vorhandensein einer Interaktion besagt lediglich, dass sich die Unterschiede der Gruppenmittelwerte zwischen den Leveln eines experimentellen Faktors in Abhängigkeit von den Leveln des anderen experimentellen Faktors ändern, es macht aber keine Aussage darüber, warum dies so ist.
 
 
-# Modellformulierung - \textcolor{red}{???} - \textcolor{darkblue}{SKF 5}
+
+
+
+# Modellformulierung - Additives Modell ZVA - \textcolor{darkblue}{SKF 5}
 \vspace{3mm}
 \large
 \color{darkblue} 5. Geben Sie die Definition des additiven Modells der ZVA mit Referenzgruppe (RG) wieder.
@@ -154,8 +190,36 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \color{black}
 \footnotesize
 
+\begin{definition}[Modell der additiven ZVA mit Referenzgruppe]
+\justifying
+$y_{ijk}$ mit $i = 1,...,I, j = 1,...,J, k = 1,...,n_{ij}$ sei die Zufallsvariable,
+die den $k$ten Datenpunkt zum $i$ten Level von Faktor A und dem $j$ten Level von
+Faktor B in einem ZVA Anwendungsszenario modelliert. Dann hat das
+\textit{Modell der additiven ZVA mit Referenzgruppe} die strukturelle Form
+\begin{equation}
+y_{ijk} = \mu_{ij} + \varepsilon_{ijk} \sim N(0,\sigma^2)
+\mbox{ u.i.v. für } i = 1,...,I, j = 1,...,J, k = 1,...,n_{ij}
+\end{equation}
+und die Datenverteilungsform
+\begin{equation}
+y_{ijk} \sim N(\mu_{ij}, \sigma^2) \mbox{ u.i.v. für } i = 1,...,I, j = 1,...,J, k = 1,...,n_{ij}
+\end{equation}
+mit
+\begin{equation}
+\mu_{ij} := \mu_0 + \alpha_i + \beta_j \mbox{ für } i = 1,...,I, j = 1,...,J \mbox{ mit } \alpha_1 := \beta_1 := 0.
+\end{equation}
+und $\sigma^2 > 0$.
+\end{definition}
 
-# Modellformulierung - \textcolor{red}{???} - \textcolor{darkblue}{SKF 6}
+\color{darkcyan}
+Bemerkungen
+
+* \color{darkcyan}Das Modell der additiven ZVA modelliert ausschließlich Haupteffekte, keine Interaktionen.
+
+
+
+
+# Modellformulierung - Bedeutung $\mu_0,\alpha_2$ und $\beta_2$ - \textcolor{darkblue}{SKF 6}
 \vspace{3mm}
 \large
 \color{darkblue} 6. Erläutern Sie die Bedeutung der Parameter $\mu_0,\alpha_2$ und $\beta_2$ im additiven Modell der ZVA mit RG.
@@ -164,8 +228,11 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \color{black}
 \footnotesize
 
+$\mu_0$ entspricht dem Erwartungswert der Faktorlevelkombination A1B1, $\alpha_2$ der Differenz beim Übergang von Level 1 zu Level 2 von Faktor A und  $\beta_2$ der Differenz beim Übergang von Level 1 zu Level 2 von Faktor B
 
-# Modellformulierung - \textcolor{red}{???} - \textcolor{darkblue}{SKF 7}
+
+
+# Modellformulierung - Parameterbeispiel - \textcolor{darkblue}{SKF 7}
 \vspace{3mm}
 \large
 \color{darkblue} 7. Bestimmen Sie $\mu_{ij}$ für $\mu_0 := 2,\alpha_2 = -1$ und $\beta_2 := 3$ im additiven Modell der ZVA mit RG.
@@ -174,14 +241,62 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \color{black}
 \footnotesize
 
+
+\begin{center}
+\begin{tabular}{ll}
+$\mu_{11} = \mu_0 + \alpha_1 + \beta_1 = 2 + 0 + 0 = 2$
+&
+$\mu_{12} = \mu_0 + \alpha_1 + \beta_2 = 2 + 0 + 3 = 5$
+\\
+$\mu_{21} = \mu_0 + \alpha_2 + \beta_1 = 2 + (-1) + 0 = 1$
+&
+$\mu_{22} = \mu_0 + \alpha_2 + \beta_2 = 2 + (-1) + 3 = 4$ \\
+\end{tabular}
+\end{center}
+$\Rightarrow$ Haupteffekt von Faktor A, Haupteffekt von Faktor B
+
+
+
+
 # Modellformulierung - Designmatrixform - \textcolor{darkblue}{SKF 8}
 \vspace{3mm}
 \large
 \color{darkblue} 8. Geben Sie die Designmatrixform des Modells einer additiven 2 x 2 ZVA mit RG für $n_{ij} := 1$ an.
 
-\vspace{3mm}
+\vspace{1mm}
 \color{black}
 \footnotesize
+
+\begin{align*}
+y \sim N(X\beta,\sigma^2I_4),
+\end{align*}
+wobei
+\begin{align*}
+y:=
+\begin{pmatrix}
+y_{111}\\
+y_{121}\\
+y_{211}\\
+y_{221}\\
+\end{pmatrix}, \,
+X =
+\begin{pmatrix}
+1 		& 	0 		& 	0 		 	\\
+1 		& 	0 		& 	1 		 	\\
+1 		& 	1 		& 	0 		 	\\
+1 		& 	1 		& 	1 		 	\\
+\end{pmatrix} 
+\in \mathbb{R}^{4 \times 3}, \,
+\beta :=
+\begin{pmatrix}
+\mu_0				\\
+\alpha_{2}			\\
+\beta_{2}			\\
+\end{pmatrix}
+\in \mathbb{R}^{3}
+\mbox{ und }
+\sigma^2 > 0.
+\end{align*}
 
 
 # Modellformulierung - Designmatrixform - \textcolor{darkblue}{SKF 9}
@@ -189,9 +304,58 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \large
 \color{darkblue} 9. Geben Sie die Designmatrixform des Modells einer additiven 2 x 2 ZVA mit RG für $n_{ij} := 3$ an.
 
-\vspace{3mm}
+\vspace{1mm}
 \color{black}
 \footnotesize
+
+\begin{align*}
+y \sim N(X\beta,\sigma^2I_{12}),
+\end{align*}
+wobei
+\begin{align*}
+y:=
+\begin{pmatrix}
+y_{111}\\
+y_{112}\\
+y_{113}\\
+y_{121}\\
+y_{122}\\
+y_{123}\\
+y_{211}\\
+y_{212}\\
+y_{213}\\
+y_{221}\\
+y_{222}\\
+y_{223}\\
+\end{pmatrix}, \,
+X =
+\begin{pmatrix}
+1 		& 	0 		& 	0 		 	\\
+1 		& 	0 		& 	0 		 	\\
+1 		& 	0 		& 	0 		 	\\
+1 		& 	0 		& 	1 		 	\\
+1 		& 	0 		& 	1 		 	\\
+1 		& 	0 		& 	1 		 	\\
+1 		& 	1 		& 	0 		 	\\
+1 		& 	1 		& 	0 		 	\\
+1 		& 	1 		& 	0 		 	\\
+1 		& 	1 		& 	1 		 	\\
+1 		& 	1 		& 	1 		 	\\
+1 		& 	1 		& 	1 		 	\\
+	 	\\
+\end{pmatrix} 
+\in \mathbb{R}^{12 \times 3}, \,
+\beta :=
+\begin{pmatrix}
+\mu_0				\\
+\alpha_{2}			\\
+\beta_{2}			\\
+\end{pmatrix}
+\in \mathbb{R}^{3}
+\mbox{ und }
+\sigma^2 > 0.
+\end{align*}
+
 
 
 
@@ -204,6 +368,31 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \color{black}
 \footnotesize
 
+\begin{definition}[Modell der ZVA mit Interaktion und Referenzgruppe]
+\justifying
+$y_{ijk}$ mit $i = 1,...,I, j = 1,...,J, k = 1,...,n_{ij}$ sei die Zufallsvariable,
+die den $k$ten Datenpunkt zum $i$ten Level von Faktor A und dem $j$ten Level von
+Faktor B in einem ZVA Anwendungsszenario modelliert. Dann hat das
+\textit{Modell der ZVA mit Interaktion und Referenzgruppe} die strukturelle Form
+\begin{equation}
+y_{ijk} = \mu_{ij} + \varepsilon_{ijk} \sim N(0,\sigma^2)
+\mbox{ u.i.v. für } i = 1,...,I, j = 1,...,J, k = 1,...,n_{ij}
+\end{equation}
+und die Datenverteilungsform
+\begin{equation}
+y_{ijk} \sim N(\mu_{ij}, \sigma^2) \mbox{ u.i.v. für } i = 1,...,I, j = 1,...,J, k = 1,...,n_{ij}
+\end{equation}
+mit
+\begin{equation}
+\mu_{ij} := \mu_0 + \alpha_i + \beta_j + \gamma_{ij}
+\end{equation}
+sowie
+\begin{equation}
+\alpha_1 := \beta_1 := \gamma_{i1} := \gamma_{1j} :=0 \mbox{ für } i = 1,...,I, j = 1,...,J
+\end{equation}
+und $\sigma^2 > 0$.
+\end{definition}
+
 
 
 # Modellformulierung - Bedeutung $\mu_0,\alpha_2, \beta_2$ und $\gamma_{22}$ - \textcolor{darkblue}{SKF 11}
@@ -215,6 +404,14 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \color{black}
 \footnotesize
 
+$\mu_0$ entspricht dem Erwartungswert
+der Faktorlevelkombination A1B1, $\alpha_2$ der Differenz beim Übergang von Level 1
+zu Level 2 von Faktor A, $\beta_2$ der Differenz beim Übergang von Level 1 zu Level 2
+von Faktor B und $\gamma_{22}$ der Differenz beim Übergang von Level 1 zu Level 2 von
+Faktor B im Unterschiede zum Übergang von Level 1 zu Level 2 von Faktor A.
+
+
+
 
 # Modellformulierung - Designmatrixform - \textcolor{darkblue}{SKF 12}
 \vspace{3mm}
@@ -224,6 +421,38 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \vspace{3mm}
 \color{black}
 \footnotesize
+
+\begin{align*}
+y \sim N(X\beta,\sigma^2I_4), \mbox{ mit }
+\end{align*}
+\begin{align*}
+y:=
+\begin{pmatrix}
+y_{111}\\
+y_{121}\\
+y_{211}\\
+y_{221}\\
+\end{pmatrix}, \,
+X =
+\begin{pmatrix}
+1 		& 	0 		& 	0 		 & 	0	   \\
+1 		& 	0 		& 	1 	 	 & 	0    \\
+1 		& 	1		  & 	0 		 & 	0	   \\
+1 		& 	1 		& 	1 		 & 	1	   \\
+\end{pmatrix} 
+\in \mathbb{R}^{4 \times 4}, \,
+\beta :=
+\begin{pmatrix}
+\mu_0				\\
+\alpha_{2}			\\
+\beta_{2}			\\
+\gamma_{22}
+\end{pmatrix}
+\in \mathbb{R}^{4}
+\mbox{ und }
+\sigma^2 > 0.
+\end{align*}
+
 
 
 # Modellformulierung - Designmatrixform - \textcolor{darkblue}{SKF 13}
@@ -235,8 +464,55 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \color{black}
 \footnotesize
 
+\begin{align*}
+y \sim N(X\beta,\sigma^2I_12), \mbox{ mit }
+\end{align*}
+\begin{align*}
+y:=
+\begin{pmatrix}
+y_{111}\\
+y_{112}\\
+y_{113}\\
+y_{121}\\
+y_{122}\\
+y_{123}\\
+y_{211}\\
+y_{212}\\
+y_{213}\\
+y_{221}\\
+y_{222}\\
+y_{223}\\
+\end{pmatrix}, \,
+X =
+\begin{pmatrix}
+1 		& 	0 		& 	0 		 & 	0	   \\
+1 		& 	0 		& 	0 		 & 	0	   \\
+1 		& 	0 		& 	0 		 & 	0	   \\
+1 		& 	0 		& 	1 	 	 & 	0    \\
+1 		& 	0 		& 	1 	 	 & 	0    \\
+1 		& 	0 		& 	1 	 	 & 	0    \\
+1 		& 	1		  & 	0 		 & 	0	   \\
+1 		& 	1		  & 	0 		 & 	0	   \\
+1 		& 	1		  & 	0 		 & 	0	   \\
+1 		& 	1 		& 	1 		 & 	1	   \\
+1 		& 	1 		& 	1 		 & 	1	   \\
+1 		& 	1 		& 	1 		 & 	1	   \\
+\end{pmatrix} 
+\in \mathbb{R}^{12 \times 4}, \,
+\beta :=
+\begin{pmatrix}
+\mu_0				\\
+\alpha_{2}			\\
+\beta_{2}			\\
+\gamma_{22}
+\end{pmatrix}
+\in \mathbb{R}^{4}
+\mbox{ und }
+\sigma^2 > 0.
+\end{align*}
 
-# Modellschätzung - additives 2 x 2 ZVA Modell mit RG - \textcolor{darkblue}{SKF 14}
+
+# Modellschätzung - additives 2 x 2 ZVA Modell - \textcolor{darkblue}{SKF 14}
 \vspace{3mm}
 \large
 \color{darkblue} 14. Geben Sie das Theorem zur Betaparameterschätzung im additiven 2 x 2 ZVA Modell mit RG wieder.
@@ -244,6 +520,34 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \vspace{3mm}
 \color{black}
 \footnotesize
+
+\begin{theorem}[\begin{small} Betaparameterschätzung im additiven 2 x 2 ZVA Modell mit Referenzgruppe \end{small}]
+\justifying
+\normalfont
+Gegeben sei die Designmatrixform eines balancierten additiven 2 x 2 ZVA Modells mit
+Referenzgruppe. Dann ergibt sich für den Betaparameterschätzer
+\begin{equation}
+\hat{\beta} :=
+\begin{pmatrix}
+\hat{\mu}_0       \\
+\hat{\alpha}_2    \\
+\hat{\beta}_2     \\
+\end{pmatrix}
+=
+\begin{pmatrix}
+\frac{3}{4}\bar{y}_{11} + \frac{1}{4}(\bar{y}_{12} + \bar{y}_{21}) - \frac{1}{4}\bar{y}_{22} \\
+\frac{1}{2}(\bar{y}_{21} + \bar{y}_{22}) - \frac{1}{2}(\bar{y}_{11} + \bar{y}_{12})           \\
+\frac{1}{2}(\bar{y}_{12} + \bar{y}_{22}) - \frac{1}{2}(\bar{y}_{11} + \bar{y}_{21})           \\
+\end{pmatrix},
+\end{equation}
+wobei
+\begin{equation}
+\bar{y}_{ij} := \frac{1}{n_{ij}}\sum_{k = 1}^{n_{ij}} y_{ijk} \mbox{ für } 1 \le i,j \le 2
+\end{equation}
+das Stichprobenmittel der $i,j$ten Gruppe des 2 x 2 ZVA Designs bezeichnet.
+\end{theorem}
+
+
 
 
 # Modellschätzung - 2 x 2 ZVA Modell mit Interaktion und RG - \textcolor{darkblue}{SKF 15}
@@ -255,6 +559,35 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \color{black}
 \footnotesize
 
+\begin{theorem}[\begin{small} Betaparameterschätzung im 2 x 2 ZVA Modell mit Interaktion und Referenzgruppe \end{small}]
+\justifying
+\normalfont
+Gegeben sei die Designmatrixform eines balancierten 2 x 2 ZVA Modells mit
+Interaktion und Referenzgruppe. Dann ergibt sich für den Betaparameterschätzer
+\begin{equation}
+\hat{\beta} :=
+\begin{pmatrix}
+\hat{\mu}_0       \\
+\hat{\alpha}_2    \\
+\hat{\beta}_2     \\
+\hat{\gamma}_{22} \\
+\end{pmatrix}
+=
+\begin{pmatrix}
+\bar{y}_{11} \\
+\bar{y}_{21} - \bar{y}_{11} \\
+\bar{y}_{12} - \bar{y}_{11} \\
+\bar{y}_{11} + \bar{y}_{22} - \bar{y}_{12} - \bar{y}_{21}  \\
+\end{pmatrix},
+\end{equation}
+wobei
+\begin{equation}
+\bar{y}_{ij} := \frac{1}{n_{ij}}\sum_{k = 1}^{n_{ij}} y_{ijk} \mbox{ für } 1 \le i,j \le 2
+\end{equation}
+das Stichprobenmittel der $i,j$ten Gruppe des 2 x 2 ZVA Designs bezeichnet.
+\end{theorem}
+
+
 # Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
 \vspace{3mm}
 \large
@@ -262,11 +595,477 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 mit den Faktoren Therapie (F2F, ONL) und Alter (YA,OA) basierend
 auf dem Modell der ZVA mit Interaktion und Referenzgruppe für von Ihnen selbst gewählte
 Parameterwerte $\mu_0,\alpha_2,\beta_2,\gamma_{22}$ und $\sigma^2$. Visualisieren
-Sie den erzeugten Datensatz mithilfe eines Barplots, eines Barplots und eines Lineplots.
+Sie den erzeugten Datensatz mithilfe eines Barplots und eines Lineplots.
 
-\vspace{3mm}
-\color{black}
+
+# Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
+\vspace{2mm}
+\small
+\textcolor{darkblue}{Modellformulierung}
+\vspace{1mm}
+
 \footnotesize
+Wir formulieren ein Modell mit 
+\tiny
+\setstretch{1.5}
+$\mu_0 := 2, \alpha_2 := 0, \beta_2 := -1, \gamma_{22} = -1, \sigma^2 = 2$.
+
+\footnotesize
+Dann gilt:
+\begin{tiny}
+\begin{tabular}{ll}
+$\bm{\mu_{11}} = \mu_0 + \alpha_1 + \beta_1 + \gamma_{11} = 2 + 0 + 0 + 0=  \bm{2}$
+&
+$\bm{\mu_{12}} = \mu_0 + \alpha_1 + \beta_2 + \gamma_{12} = 2 + 0 - 1 + 0 = \bm{1}$
+\\\\
+$\bm{\mu_{21}} = \mu_0 + \alpha_2 + \beta_1 + \gamma_{21} = 2 + 0 + 0 + 0 = \bm{2}$
+&
+$\bm{\mu_{22}} = \mu_0 + \alpha_2 + \beta_2 + \gamma_{22} = 2 + 0 - 1 - 1 = \bm{0}$ \\
+\end{tabular}
+\end{tiny}
+\setstretch{.85}
+
+\vspace{2mm}
+\small
+\textcolor{darkblue}{in R:}
+\vspace{1mm}
+\tiny
+```{r}
+# Modellformulierung
+library(MASS)                               # Multivariate Normalverteilung
+I      = 2                                  # Anzahl Level Faktor A
+J      = 2                                  # Anzahl Level Faktor B
+n_ij   = 40                                 # Anzahl von Datenpunkten der i,jten Gruppe
+n      = I*J*n_ij                           # Anzahl Datenpunkte
+p      = 1 + (I-1)+(J-1)+(I*J-3)            # Anzahl Parameter
+D      = matrix(c(1,0,0,0,                  # Prototypische Designmatrix für balancierte Designs
+                  1,0,1,0,
+                  1,1,0,0,
+                  1,1,1,1),
+                nrow  = p,
+                byrow = TRUE)
+C      = matrix(rep(1,n_ij),nrow = n_ij)    # Prototypischer Zellenvektor für balancierte Designs
+X      = kronecker(D,C)                     # Kroneckerprodukt Designmatrix Erzeugung für balancierte Designs
+I_n    = diag(n)                            # n x n Einheitsmatrix
+beta   = matrix(c(2,0,-1,-1), nrow = p)     # \beta = (\mu_0,\alpha_2,\alpha_3,\alpha_4)
+sigsqr = 2                                  # \sigma^2
+```
+
+
+
+
+
+
+
+# Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
+\vspace{2mm}
+\small
+\textcolor{darkblue}{Beispieldatensatzerzeugung}
+\vspace{1mm}
+\tiny
+
+\setstretch{.85}
+```{r, warning=FALSE}
+# Datensimulation
+library(MASS)                                            # Multivariate Normalverteilung
+set.seed(1)                                              # reproduzierbare Daten
+y             = mvrnorm(1, X %*% beta, sigsqr*I_n)       # eine Realisierung eines n-dimensionalen ZVs
+
+# Dataframeformatierung
+library(writexl)                                         # Excel Output
+D            = data.frame("ID" = 1:n)                    # Dataframe Initialisierung und ID Variable
+D$Therapy    = c(rep("F2F", J*n_ij), rep("ONL", J*n_ij)) # Therapiebedingung
+D$Age        = rep(c(rep("YA", n_ij), rep("OA",n_ij)),I) # Alter
+D$BDI        = y                                         # PrePost-BDI Differenzwerte
+
+# Datenspeicherung
+write_xlsx(D, file.path(getwd()       , "11_Daten", "SKF_16_Daten.xlsx"))
+write.csv( D, file = file.path(getwd(), "11_Daten", "SKF_16_Daten.csv"))
+```
+
+
+
+
+# Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
+\vspace{2mm}
+\small
+\textcolor{darkblue}{Beispieldatensatzerzeugung}
+\vspace{1mm}
+\tiny
+\setstretch{.9}
+\vspace{1mm}
+
+
+```{r, echo = F}
+# table visualization
+knitr::kable(D[c(1:6, 41:45, 81:85,121:125),2:4],
+             align      = "ccc",
+             "pipe")
+```
+
+
+
+# Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
+\vspace{2mm}
+\small
+\textcolor{darkblue}{Visualisierung der Erwartungswertparameter $\mu_{ij}$}
+\vspace{1mm}
+
+\center
+\footnotesize
+Gegeben der Effektparameter $\mu_0 := 2, \alpha_2 := 0, \beta_2 := -1, \gamma_{22} = -1, \sigma^2 = 2$.
+\tiny
+\setstretch{.8}
+\vspace{1mm}
+```{r, echo = F, eval = F}
+# Circumvent RMarkdown Beamer Interaction
+graphics.off()
+fdir        =  file.path(getwd(), "11_Abbildungen")
+dev.new()
+par(
+mfcol       = c(2,1),
+family      = "sans",
+pty         = "s",
+bty         = "l",
+lwd         = 1,
+las         = 1,
+mgp         = c(2,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1.1,
+cex.main    = 1)
+mu          = list(matrix(c(2,1,2,0), ncol = 2))
+
+
+# Barplot
+B        = as.vector(mu[[1]])
+names(B) = c("F2F.YA", "F2F.OA", "ONL.YA", "ONL.OA")
+barplot(
+B,
+ylim        = c(-1,4),
+col         = "gray90")
+
+# Lineplot
+matplot(
+  1:2,
+  mu[[1]],
+  type        = "b",
+  pch         = 21,
+  ylim        = c(-1,4),
+  xlim        = c(.5,2.5),
+  lty         = 1,
+  col         = c("gray30", "gray70"),
+  lwd         = c(3,1),
+  xlab        = "Age group (Faktor B)",
+  ylab        = "",
+  xaxt        = "n",)
+legend(
+  .2,
+  5,
+  c("Faktor A, Lvl 1: F2F", "Faktor A, Lvl 2: ONL"),
+  lty         = 1,
+  col         = c("gray30", "gray90"),
+  lwd         = c(3,1),
+  bty         = "n",
+  seg.len     = .3,
+  x.intersp   = .1,
+  y.intersp   = .4,
+  cex         = .7,
+  )
+  text(1,-1.3, "Lvl 1: YA", xpd = T)
+  text(2,-1.3, "Lvl 2: OA", xpd = T)
+
+dev.copy2pdf(
+file        = file.path(fdir, "alm_11_skf_16_plots_parameter.pdf"),
+width       = 15,
+height      = 10)
+```
+
+\center
+```{r, echo = FALSE, out.width = "95%"}
+knitr::include_graphics("11_Abbildungen/alm_11_skf_16_plots_parameter.pdf")
+```
+
+
+# Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
+\vspace{2mm}
+\small
+\textcolor{darkblue}{Datendeskription}
+\vspace{1mm}
+
+\tiny
+\setstretch{.9}
+```{r}
+# Datenreformatierung
+fname  = file.path(getwd(), "11_Daten", "SKF_16_Daten.csv")
+D      = read.table(fname, sep = ",", header = TRUE)
+A1B1   = D$BDI[D$Therapy == "F2F" & D$Age == "YA" ]
+A1B2   = D$BDI[D$Therapy == "F2F" & D$Age == "OA" ]
+A2B1   = D$BDI[D$Therapy == "ONL" & D$Age == "YA" ]
+A2B2   = D$BDI[D$Therapy == "ONL" & D$Age == "OA" ]
+Y      = data.frame("F2F YA" = A1B1, "F2F OA" = A1B2, "ONL YA" = A2B1, "ONL OA" = A2B2)
+```
+
+```{r, echo = F}
+knitr::kable(Y[1:25,1:4],  "pipe")
+```
+
+
+
+
+
+
+# Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
+\vspace{2mm}
+\small
+\textcolor{darkblue}{Datendeskription - R-code für Barplot}
+\vspace{1mm}
+\tiny
+\setstretch{.9}
+```{r, echo = T, eval = F}
+# Abbildungsparameter
+dev.new()                                       # Figure Initialisierung
+library(latex2exp)                              # TeX Annotations
+par(                                            # für Details siehe ?par
+family      = "sans",                           # Serif-freier Fonttyp
+pty         = "m",                              # Maximale Abbildungsregion
+bty         = "l",                              # L förmige Box
+lwd         = 1,                                # Liniendicke
+las         = 1,                                # Horizontale Achsenbeschriftung
+font.main   = 1,                                # Non-Bold Titel
+cex         = 1.1,                              # Textvergrößerungsfaktor
+cex.main    = 1.2)                              # Titeltextvergrößerungsfaktor
+
+# Balkendiagramm
+groupmeans  = colMeans(Y)                       # Gruppenmittelwerte
+groupstds   = apply(Y,2,sd)                     # Gruppenmittelwerte
+x = barplot(                                    # Ausgabe der x-Ordinaten (?barplot für Details)
+groupmeans,
+ylab        = "BDI",
+ylim        = c(0,4),
+col         = "gray90")                         # Balkenfarbe
+
+# Fehlerbalken
+arrows(                                         # für Details siehe ?arrows
+x0          = x,                                # arrow start x-ordinate
+y0          = groupmeans - groupstds,           # arrow start y-ordinate
+x1          = x,                                # arrow end   x-ordinate
+y1          = groupmeans + groupstds,           # arrow end   y-ordinate
+code        = 3,                                # Pfeilspitzen beiderseits
+angle       = 90,                               # Pfeilspitzenwinkel -> Linie
+length      = 0.05)                             # Linienlänge
+
+# PDF Speicherung
+dev.copy2pdf(
+file        = file.path(getwd(), "11_Abbildungen", "SKF_16_Barplot.pdf"),
+width       = 7,
+height      = 4)
+```
+
+# Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
+\vspace{2mm}
+\small
+\textcolor{darkblue}{Datendeskription - R-code für Lineplot (1/2)}
+\vspace{1mm}
+\tiny
+\setstretch{.85}
+
+```{r, echo = F, eval = F}
+# Abbildungsparameter
+dev.new()                                       # Figure Initialisierung
+library(latex2exp)                              # TeX Annotations
+
+# data in matrix format
+x           = 1:2
+groupmeans  = matrix(colMeans(Y), nrow = 2)
+groupstds   = matrix(apply(Y, 2, sd), nrow = 2)
+cols        = c("gray30", "gray70")
+lwds        = c(3,1)
+
+# circumvent RMarkdown Beamer interaction
+graphics.off()
+fdir        =  file.path(getwd(), "11_Abbildungen")
+dev.new()
+par(
+family      = "sans",
+pty         = "s",
+bty         = "l",
+lwd         = 1,
+las         = 1,
+mgp         = c(2,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1.5,
+cex.main    = 1)
+
+# Lineplots
+matplot(x,
+  groupmeans,
+  type        = "b",
+  pch         = 21,
+  xlim        = c(.5,2.5),
+  ylim        = c( 0,6),
+  lty         = 1,
+  col         = cols,
+  lwd         = lwds,
+  xlab        = "Age Group (Faktor B)",
+  ylab        = "BDI",
+  xaxt        = "n",)
+
+# Lineplots (fortgeführt)
+for(i in 1:2){
+  arrows(                                         # für Details siehe ?arrows
+  x0          = x,                                # arrow start x-ordinate
+  y0          = groupmeans[,i] - groupstds[,i],   # arrow start y-ordinate
+  x1          = x,                                # arrow end   x-ordinate
+  y1          = groupmeans[,i] + groupstds[,i],   # arrow end   y-ordinate
+  col         = cols[[i]],                        # color
+  lwd         = lwds[[i]],                        # linewidth
+  code        = 3,                                # Pfeilspitzen beiderseits
+  angle       = 90,                               # Pfeilspitzenwinkel -> Linie
+  length      = 0.05)
+}
+legend(
+.4,
+5.5,
+c("Faktor A, Lvl 1:  F2F", "Faktor A, Lvl 2: ONL"),
+lty         = 1,
+col         = c("gray30", "gray90"),
+lwd         = lwds,
+bty         = "n",
+cex         = 1,
+x.intersp   = .3,
+y.intersp   = .9,
+seg.len     = 0.6,
+)
+text(1,-0.4, "Lvl 1: YA" , xpd = T, cex = 1)
+text(2,-0.4, "Lvl 2: OA" , xpd = T, cex = 1)
+
+# PDF Speicherung
+dev.copy2pdf(
+file        = file.path(getwd(), "11_Abbildungen", "SKF_16_Lineplot.pdf"),
+width       = 7,
+height      = 7)
+```
+
+
+```{r, echo = T, eval = F}
+# Abbildungsparameter
+dev.new()                                       # Figure Initialisierung
+library(latex2exp)                              # TeX Annotations
+
+# data in matrix format
+x           = 1:2
+groupmeans  = matrix(colMeans(Y), nrow = 2)
+groupstds   = matrix(apply(Y, 2, sd), nrow = 2)
+cols        = c("gray30", "gray70")
+lwds        = c(3,1)
+
+# circumvent RMarkdown Beamer interaction
+graphics.off()
+fdir        =  file.path(getwd(), "11_Abbildungen")
+dev.new()
+par(
+family      = "sans",
+pty         = "s",
+bty         = "l",
+lwd         = 1,
+las         = 1,
+mgp         = c(2,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1.5,
+cex.main    = 1)
+
+# Lineplots
+matplot(x,
+  groupmeans,
+  type        = "b",
+  pch         = 21,
+  xlim        = c(.5,2.5),
+  ylim        = c( 0,6),
+  lty         = 1,
+  col         = cols,
+  lwd         = lwds,
+  xlab        = "Age Group (Faktor B)",
+  ylab        = "BDI",
+  xaxt        = "n",)
+```
+
+
+
+
+# Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
+\vspace{2mm}
+\small
+\textcolor{darkblue}{Datendeskription - R-code für Lineplot (2/2)}
+\vspace{1mm}
+\tiny
+\setstretch{.85}
+
+```{r, echo = T, eval = F}
+# Lineplots (fortgeführt)
+for(i in 1:2){
+  arrows(                                         # für Details siehe ?arrows
+  x0          = x,                                # arrow start x-ordinate
+  y0          = groupmeans[,i] - groupstds[,i],   # arrow start y-ordinate
+  x1          = x,                                # arrow end   x-ordinate
+  y1          = groupmeans[,i] + groupstds[,i],   # arrow end   y-ordinate
+  col         = cols[[i]],                        # color
+  lwd         = lwds[[i]],                        # linewidth
+  code        = 3,                                # Pfeilspitzen beiderseits
+  angle       = 90,                               # Pfeilspitzenwinkel -> Linie
+  length      = 0.05)
+}
+legend(
+.4,
+5.5,
+c("Faktor A, Lvl 1:  F2F", "Faktor A, Lvl 2: ONL"),
+lty         = 1,
+col         = c("gray30", "gray90"),
+lwd         = lwds,
+bty         = "n",
+cex         = 1,
+x.intersp   = .3,
+y.intersp   = .9,
+seg.len     = 0.6,
+)
+text(1,-0.4, "Lvl 1: YA" , xpd = T, cex = 1)
+text(2,-0.4, "Lvl 2: OA" , xpd = T, cex = 1)
+
+# PDF Speicherung
+dev.copy2pdf(
+file        = file.path(getwd(), "11_Abbildungen", "SKF_16_Lineplot.pdf"),
+width       = 7,
+height      = 7)
+```
+
+
+
+
+
+
+# Anwendungsbeispiel - Modellformulierung und Datensimulation - \textcolor{darkblue}{SKF 16}
+\vspace{2mm}
+\small
+\textcolor{darkblue}{Datendeskription}
+
+\center
+```{r, echo = FALSE, out.width = "55%"}
+knitr::include_graphics("11_Abbildungen/SKF_16_Barplot.pdf")
+```
+\vspace{-4mm}
+```{r, echo = FALSE, out.width = "40%"}
+knitr::include_graphics("11_Abbildungen/SKF_16_Lineplot.pdf")
+```
+
+
+
+
+
 
 # Anwendungsbeispiel - Modellschätzung - \textcolor{darkblue}{SKF 17}
 \vspace{3mm}
@@ -276,13 +1075,81 @@ Modell der additiven 2 x 2 ZVA mit Referenzgruppe und im Modell der 2 x 2 mit In
 Erläutern Sie die Gemeinsamkeiten und Unterschiede der Betaparameterschätzer vor dem
 Hintergrund der von Ihnen gewählten wahren, aber unbekannten, Parameterwerte des Datensatzes.
 
+
+
+
+
+
+# Anwendungsbeispiel - Modellschätzung - \textcolor{darkblue}{SKF 17}
+\vspace{2mm}
+\normalsize
+\color{darkblue} Bestimmen der Betaparameterschätzer 
+
 \vspace{3mm}
 \color{black}
 \footnotesize
 
+\tiny
+\vspace{1mm}
+\setstretch{.6}
+```{r}
+# Datenmatrix für Gruppenmittelwerte
+n_ij       = length(A1B1)                                    # Anzahl Datenpunkte pro Gruppe
+Y          = matrix(c(A1B1,A1B2,A2B1,A2B2), nrow = n_ij)     # Datenmatrix
+bar_y      = colMeans(Y)                                     # Zellenmittelwerte
+
+# Modellschätzung
+I          = 2                                               # Anzahl Level Faktor A (Therapie)
+J          = 2                                               # Anzahl Level Faktor B (Altersgruppe)
+n          = I*J*n_ij                                        # Anzahl Datenpunkte
+p          = 1 + (I-1)+(J-1)+(I*J-3)                         # Anzahl Parameter
+D          = matrix(c(1,0,0,0,                               # Prototypische Designmatrix für balancierte Designs
+                      1,0,1,0,
+                      1,1,0,0,
+                      1,1,1,1), nrow = p, byrow = TRUE)
+C          = matrix(rep(1,n_ij),nrow = n_ij)                 # Prototypischer Zellenvektor für balancierte Designs
+X          = kronecker(D,C)                                  # Kroneckerprodukt Designmatrix
+y          = matrix(c(A1B1,A1B2,A2B1,A2B2), nrow = n)        # Datenvektor
+beta_hat   = solve(t(X) %*% X) %*% t(X) %*% y                # Betaparameterschätzer
+eps_hat    = y - X %*% beta_hat                              # Residuenvektor
+sigsqr_hat = (t(eps_hat) %*% eps_hat) /(n-p)                 # Varianzparameterschätzer
+```
 
 
-# Anwendungsbeispiel - Modellevaluation - \textcolor{darkblue}{SKF 18} - 
+
+# Anwendungsbeispiel - Modellschätzung - \textcolor{darkblue}{SKF 17}
+\vspace{2mm}
+\normalsize
+\color{darkblue} Bestimmen der Betaparameterschätzer 
+
+\vspace{3mm}
+\color{black}
+\tiny
+\vspace{1mm}
+\setstretch{.6}
+```{r}
+# Ausgabe
+cat("hat{beta}                 : "   , beta_hat,             
+    "\nhat{sigsqr}               : " , sigsqr_hat,
+    "\ny_11,y_12,y_21,y_22       : " , bar_y,
+    "\ny_11                      : " , bar_y[1],
+    "\ny_21 - y_11               : " , bar_y[3]-bar_y[1],
+    "\ny_12 - y_11               : " , bar_y[2]-bar_y[1],
+    "\ny_11 + y_22 - y_12 + y_21 : " , bar_y[1]+bar_y[4]-bar_y[3]-bar_y[2])
+```
+
+
+
+
+# Anwendungsbeispiel - Modellschätzung - \textcolor{darkblue}{SKF 17}
+\vspace{2mm}
+\normalsize
+\color{darkblue} Gemeinsamkeiten und Unterschiede der Betaparameterschätzer vor dem Hintergrund der gewählten wahren, aber unbekannten Parameterwerte
+
+
+
+
+# Anwendungsbeispiel - Modellevaluation - \textcolor{darkblue}{SKF 18}
 \vspace{3mm}
 \large
 \color{darkblue} 18. Führen Sie basierend auf dem von Ihnen erzeugten Datensatz einen F-Test für den Haupteffekt
@@ -292,3 +1159,82 @@ die Interaktion der Faktoren durch. Dokumentieren und erläutern Sie Ihre Ergebn
 \vspace{3mm}
 \color{black}
 \footnotesize
+
+
+# Anwendungsbeispiel - Modellevaluation - \textcolor{darkblue}{SKF 18}
+\vspace{3mm}
+\normalsize
+\color{darkblue} "Manuell"
+
+\vspace{3mm}
+\color{black}
+\tiny
+\vspace{1mm}
+\setstretch{.6}
+
+
+```{r}
+# Modellevaluation
+I          = 2                                           # Anzahl Level Faktor A (Therapie)
+J          = 2                                           # Anzahl Level Faktor B (Alter)
+n_ij       = length(A1B1)                                # balanciertes ANOVA Design
+n          = I*J*n_ij                                    # Anzahl Datenpunkte
+p          = 4                                           # Anzahl Parameter vollständiges Modell
+y          = matrix(c(A1B1,A1B2,A2B1,A2B2), nrow = n)    # Datenvektor
+D          = matrix(c(1,0,0,0,1,0,1,0, 1,1,0,0,1,1,1,1), # Prototypische Designmatrix
+                     nrow = I*J,byrow=TRUE)
+C          = matrix(rep(1,n_ij),nrow = n_ij)             # Prototypischer Zellenvektor für balancierte Designs
+X          = kronecker(D,C)                              # ZVA Kroneckerprodukt Designmatrix
+XH         = list(X[,c(1,3,2)], X)                       # Modellvarianten
+alpha_0    = 0.05                                        # Signifikanzlevel
+X          = XH[[2]]                                     # Designmatrix vollständiges Modell
+X_1        = X[,-4]                                      # Designmatrix reduziertes Modell
+p          = ncol(X)                                     # Anzahl Parameter vollständiges Modell
+p_1        = ncol(X_1)                                   # Anzahl Parameter reduziertes Modell
+p_2        = p - p_1                                     # Anzahl zusätzlicher Parameter im vollst. Modell
+beta_hat_1 = solve(t(X_1)%*%X_1)%*%t(X_1)%*%y            # Betaparameterschätzer reduziertes Modell
+beta_hat   = solve(t(X) %*%X )%*%t(X) %*%y               # Betaparameterschätzer vollständiges Modell
+eps_hat_1  = y-X_1%*%beta_hat_1                          # Residuenvektor reduziertes Modell
+eps_hat    = y - X%*%beta_hat                            # Residuenvektor vollständiges Modell
+eh1_eh1    = t(eps_hat_1) %*% eps_hat_1                  # RQS reduziertes Modell
+eh_eh      = t(eps_hat) %*% eps_hat                      # RQS vollständiges Modell
+sigsqr_hat = eh_eh/(n-p)                                 # Varianzparameterschätzer vollst. Modell
+f          = ((eh1_eh1-eh_eh)/p_2)/sigsqr_hat            # F-Statistik
+k_alpha_0  = qf(1-alpha_0, p_2, n-p)                     # kritischer Wert
+if(f >= k_alpha_0){phi = 1} else {phi = 0}               # Test
+p_val      = 1 - pf(f, p_2,n-p)                          # p-Wert
+data.frame("f"= f,"k" = k_alpha_0," phi"= phi, "p-Wert" = p_val, row.names = c("Therapy x Age"))
+```
+
+
+
+# Anwendungsbeispiel - Modellevaluation - \textcolor{darkblue}{SKF 18} 
+\vspace{3mm}
+\normalsize
+\color{darkblue} mit R's ```aov()``` Funktion
+
+\vspace{3mm}
+\color{black}
+
+\tiny
+\setstretch{.8}
+\vspace{1mm}
+
+```{r}
+# Dateneinlesen
+fname      = file.path(getwd(), "11_Daten", "SKF_16_Daten.csv")
+D          = read.table(fname, sep = ",", header = TRUE)
+
+# R's aov Funktion
+res.aov    = aov(BDI ~ Therapy + Age + Age:Therapy, data = D)  # Modellformulierung und Modellschätzung
+summary(res.aov)                                               # Modellevaluation
+``` 
+\vspace{5mm}
+\normalsize
+\color{darkblue} Ergebnisse
+\footnotesize
+\setstretch{1.2}
+\color{black}
+
+* Wir finden keinen signifikaten Haupteffekt der Therapie (Faktor A), einen signifikanten Haupteffekt des Alters (Faktor B) und eine signifikante Interaktion. 
+* Interaktion: Es besteht ein Unterschied im Unterschied zwischen Therapieformen in den beiden Altersgruppen. 
