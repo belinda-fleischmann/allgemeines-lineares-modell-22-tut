@@ -2,7 +2,7 @@
 
 ---
 
-Dieses Repository enthält die Folien (R Markdown und PDF), Beispieldatensätze und R-Skripte für das Tutorium zur Vorlesung „Allgemeines Lineares Modell“ von Dirk Ostwald (BSc Psychologie) im Sommersemester 2022 an der OVGU Magdeburg. Die Vorlesungsmaterialien liegen im Repository [allgemeines-lineares-modell-22](https://github.com/belinda-fleischmann/allgemeines-lineares-modell-22).
+Dieses Repository enthält die Folien (R Markdown und PDF), Beispieldatensätze und R-Skripte für das Tutorium zur Vorlesung „Allgemeines Lineares Modell“ von Dirk Ostwald (BSc Psychologie) im Sommersemester 2022 an der OVGU Magdeburg.
 
 ## Materialien
 
